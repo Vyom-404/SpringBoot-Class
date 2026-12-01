@@ -25,10 +25,6 @@ public class DeveloperServiceImpl implements DeveloperService {
 
     @Override
     public Developer getDeveloperById(Long id) {
-        if(!developerStore.containsKey(id)) {
-            return new Developer();
-        }
-
         return developerStore.get(id);
     }
 
@@ -37,7 +33,7 @@ public class DeveloperServiceImpl implements DeveloperService {
         List<Developer> developerWithSkill = new ArrayList<>();
 
         for(Developer developer : developerStore.values()) {
-            if (developer.getEmail().contains(skill)) {
+            if (developer.getSkills() != null && developer.getSkills().contains(skill)) {
                 developerWithSkill.add(developer);
             }
         }
@@ -79,7 +75,7 @@ public class DeveloperServiceImpl implements DeveloperService {
         if(!developerStore.containsKey(id)) {
             return null;
         }
-        developerStore.remove(id);
+        developer.setId(id);
         developerStore.put(id, developer);
 
         return developer;
