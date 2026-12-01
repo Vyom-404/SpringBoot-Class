@@ -7,6 +7,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Map;
 
 @RestController
 @RequestMapping("/api/v1/developers")
@@ -68,7 +69,11 @@ public class DeveloperController {
     @PatchMapping("/{id}")
     public ResponseEntity<Developer> updateDeveloper(@PathVariable Long id,
                                                      @RequestBody Map<String, Object> updates) {
-        return ResponseEntity.ok(developerService.updateDeveloper(id, updates));
+        if (updates == null) {
+            return ResponseEntity.badRequest().build();
+        }
+        Developer updated = developerService.updateDeveloper(id, updates);
+        return updated == null ? ResponseEntity.notFound().build() : ResponseEntity.ok(updated);
     }
 
 }

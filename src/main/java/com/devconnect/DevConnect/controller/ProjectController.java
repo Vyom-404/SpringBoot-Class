@@ -10,6 +10,11 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.PatchMapping;
+import org.springframework.web.bind.annotation.DeleteMapping;
+
+import java.util.Map;
 
 import java.util.List;
 
@@ -39,5 +44,31 @@ public class ProjectController {
             return ResponseEntity.badRequest().build();
         }
         return ResponseEntity.status(HttpStatus.CREATED).body(projectService.createProject(project));
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<Project> replaceProject(@PathVariable Long id, @RequestBody Project project) {
+        if (project == null) {
+            return ResponseEntity.badRequest().build();
+        }
+        Project updated = projectService.replaceProject(id, project);
+        return updated == null ? ResponseEntity.notFound().build() : ResponseEntity.ok(updated);
+    }
+
+    @PatchMapping("/{id}")
+    public ResponseEntity<Project> updateProject(@PathVariable Long id,
+                                                 @RequestBody Map<String, Object> updates) {
+        if (updates == null) {
+            return ResponseEntity.badRequest().build();
+        }
+        Project updated = projectService.updateProject(id, updates);
+        return updated == null ? ResponseEntity.notFound().build() : ResponseEntity.ok(updated);
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> deleteProject(@PathVariable Long id) {
+        return projectService.deleteProject(id)
+                ? ResponseEntity.noContent().build()
+                : ResponseEntity.notFound().build();
     }
 }
