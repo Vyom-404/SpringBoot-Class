@@ -34,6 +34,10 @@ public interface DeveloperRepository extends JpaRepository<Developer,Long> {
      */
     Optional<Developer> findByEmail(String email);
 
+    Optional<Developer> findByPhoneNumber(String phoneNumber);
+
+    java.util.List<Developer> findDistinctBySkillsContaining(String skill);
+
 
 
 

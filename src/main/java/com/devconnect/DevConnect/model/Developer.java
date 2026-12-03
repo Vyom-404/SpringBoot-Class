@@ -49,7 +49,7 @@ public class Developer {
 
     @ElementCollection(fetch = FetchType.LAZY)
     @CollectionTable(name = "developer_skills",
-                    joinColumns = @JoinColumn(name = "id"))
+                    joinColumns = @JoinColumn(name = "developer_id"))
     private List<String> skills = new ArrayList<>();
 
     @Column(name ="linkedin_url")
