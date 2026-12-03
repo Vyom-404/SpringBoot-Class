@@ -41,15 +41,27 @@
 			<scope>test</scope>
 		</dependency>
 
+<<<<<<< HEAD
+=======
+		<!-- Spring Data JPA: JPA specification + Hibernate ORM + transaction management -->
+>>>>>>> origin/main
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-data-jpa</artifactId>
 		</dependency>
 
+<<<<<<< HEAD
+=======
+		<!-- PostgreSQL JDBC Driver: allows Java to speak PostgreSQL's protocol -->
+>>>>>>> origin/main
 		<dependency>
 			<groupId>org.postgresql</groupId>
 			<artifactId>postgresql</artifactId>
 			<scope>runtime</scope>
+<<<<<<< HEAD
+=======
+			<!-- scope=runtime: needed at runtime, not at compile time -->
+>>>>>>> origin/main
 		</dependency>
 
 	</dependencies>

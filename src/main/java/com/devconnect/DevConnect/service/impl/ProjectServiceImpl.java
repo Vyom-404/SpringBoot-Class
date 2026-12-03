@@ -1,18 +1,29 @@
 package com.devconnect.DevConnect.service.impl;
 
+<<<<<<< HEAD
+=======
+import com.devconnect.DevConnect.model.Developer;
+>>>>>>> origin/main
 import com.devconnect.DevConnect.model.Project;
 import com.devconnect.DevConnect.service.ProjectService;
 import org.springframework.stereotype.Service;
 
+<<<<<<< HEAD
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ConcurrentMap;
+=======
+import java.util.List;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
+>>>>>>> origin/main
 import java.util.concurrent.atomic.AtomicLong;
 
 @Service
 public class ProjectServiceImpl implements ProjectService {
+<<<<<<< HEAD
     private final ConcurrentMap<Long, Project> projectStore = new ConcurrentHashMap<>();
     private final AtomicLong idCounter = new AtomicLong(1);
 
@@ -26,10 +37,38 @@ public class ProjectServiceImpl implements ProjectService {
     @Override
     public Project getProjectById(Long id) {
         return projectStore.get(id);
+=======
+
+    // In Memory Storage
+    // ConcurrentHashMap - Thread safe hashmap - safe for concurrent requests.
+    private final Map<Long, Developer> projectStore = new ConcurrentHashMap<>();
+    private final AtomicLong idCounter = new AtomicLong(1);
+
+
+    @Override
+    public List<Project> getAllProjects() {
+        return List.of();
+    }
+
+    @Override
+    public Project getProjectById(Long projectId) {
+        return null;
+    }
+
+    @Override
+    public List<Project> getProjectBySkill(String skill) {
+        return List.of();
+    }
+
+    @Override
+    public List<Project> getProjectByDeveloperId(Long developerId) {
+        return List.of();
+>>>>>>> origin/main
     }
 
     @Override
     public Project createProject(Project project) {
+<<<<<<< HEAD
         if (project == null) {
             throw new IllegalArgumentException("Project must not be null");
         }
@@ -95,5 +134,18 @@ public class ProjectServiceImpl implements ProjectService {
             strings.add((String) item);
         }
         return strings;
+=======
+        return null;
+    }
+
+    @Override
+    public Project replaceProject(Long projectId, Project project) {
+        return null;
+    }
+
+    @Override
+    public Project updateProject(Long projectId, Map<String, Object> updatedValues) {
+        return null;
+>>>>>>> origin/main
     }
 }
